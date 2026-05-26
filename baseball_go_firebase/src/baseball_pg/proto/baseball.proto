@@ -1,0 +1,20 @@
+// Generate baseball.pb.go within current directory:  PATH="${PATH}:${HOME}/go/src/bin" protoc --go_out=. --go_opt=paths=source_relative --go-grpc_out=. --go-grpc_opt=paths=source_relative baseball.proto
+
+syntax = "proto3";
+option go_package = "./baseball_pg";
+
+package baseball;
+
+service Vorp {
+  rpc GetVorp(PlayerId) returns (PlayerVorp) {}
+}
+
+message PlayerId {
+  int32 id = 1;
+  string startDate = 2;
+  string endDate = 3;
+}
+
+message PlayerVorp {
+  float vorp = 1;
+}

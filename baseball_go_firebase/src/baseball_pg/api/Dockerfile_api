@@ -1,0 +1,16 @@
+FROM golang:1.25
+
+ENV GO111MODULE=on
+WORKDIR /src
+
+COPY src/baseball_pg/go.mod src/baseball_pg/go.sum ./baseball_pg/
+
+WORKDIR /src/baseball_pg
+RUN go mod download
+
+COPY src/baseball_pg/ .
+
+RUN go build -mod=mod -o /go/bin/vorpAPI ./api/
+
+EXPOSE 3308
+ENTRYPOINT ["/go/bin/vorpAPI"]

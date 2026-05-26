@@ -1,0 +1,12 @@
+# docker build -f src/baseball_pg/Dockerfile .
+# docker run -d --name postgres-docker -p 5432:5432 <image_id>
+
+FROM postgres:17
+
+ENV POSTGRES_USER remote
+ENV POSTGRES_DB baseball
+# POSTGRES_PASSWORD is set via docker-compose env_file / environment
+
+COPY src/baseball_pg/postgres_init.sql /docker-entrypoint-initdb.d
+
+EXPOSE 5432

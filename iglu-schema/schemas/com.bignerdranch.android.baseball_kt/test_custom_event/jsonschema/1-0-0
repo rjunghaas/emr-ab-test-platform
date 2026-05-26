@@ -1,0 +1,27 @@
+{
+  "$schema": "http://iglucentral.com/schemas/com.snowplowanalytics.self-desc/schema/jsonschema/1-0-0#",
+  "description": "Schema for baseball app A/B test events",
+  "self": {
+    "vendor": "com.bignerdranch.android.baseball_kt",
+    "name": "test_custom_event",
+    "format": "jsonschema",
+    "version": "1-0-0"
+  },
+  "type": "object",
+  "properties": {
+    "event": {
+      "type": "string",
+      "description": "Name of the event (e.g. Vorp_submit)"
+    },
+    "experiment_id": {
+      "type": "string",
+      "description": "Identifier for the active A/B experiment"
+    },
+    "variant_id": {
+      "type": "string",
+      "description": "Which variant the user is assigned to (e.g. control, treatment)"
+    }
+  },
+  "required": ["event", "experiment_id", "variant_id"],
+  "additionalProperties": false
+}
