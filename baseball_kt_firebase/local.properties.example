@@ -1,0 +1,14 @@
+# Copy this file to local.properties and fill in your values.
+# local.properties is gitignored by Android Studio — never commit the real file.
+
+# IP address (or hostname) of the machine running docker-compose, with port.
+# Use your LAN IP when testing on a physical device on the same network.
+# Example: http://192.168.1.100:3308/
+API_BASE_URL=http://<YOUR_SERVER_IP>:3308/
+
+# DNS name of the Snowplow collector ALB, output by Terraform.
+# Example: http://sp-collector-lb-1234567890.us-west-1.elb.amazonaws.com
+SNOWPLOW_COLLECTOR_URL=http://<YOUR_COLLECTOR_ALB_DNS>
+
+# Android SDK path (Android Studio sets this automatically — you normally don't need to change it)
+# sdk.dir=/Users/yourname/Library/Android/sdk
